@@ -1,0 +1,61 @@
+PARTS OF SPEECH FLOW REQUIREMENTS
+=====================================
+
+SYNTAX NOTATION
+---------------
+0*  = Zero to many repeating
+1*  = One to many repeating  
+1   = Only one
+!1  = Always second position
+01  = Occurs no times or 1 time
+()  = Groups with conditions applied
+
+SEQUENCE DEFINITIONS
+-------------------
+
+1. PHRASAL NOUN
+   Sequence: (Adjective 0* -> Noun 1)
+   Transitions:
+   - [*] -> Adjective (0*)
+   - Adjective -> Noun (1)
+   - Noun -> [*]
+
+2. PHRASAL PREPOSITION  
+   Sequence: (Preposition 1 -> Phrasal Noun 1)
+   Transitions:
+   - [*] -> Preposition (1)
+   - Preposition -> Phrasal Noun (1)
+   - Phrasal Noun -> [*]
+
+3. CLAUSE
+   Sequence: conjunction !1,01 -> Article 01 -> Phrasal Noun 1 -> adverb 01 -> verb 1 -> Phrasal Prep 0*
+   Transitions:
+   - [*] -> Conjunction (!1,01)
+   - Conjunction -> Article (01)
+   - Article -> Phrasal Noun (1)
+   - Phrasal Noun -> Adverb (01)
+   - Adverb -> Verb (1)
+   - Verb -> Phrasal Prep (0*)
+   - Phrasal Prep -> [*]
+
+4. SENTENCE
+   Sequence: Clause 1*
+   Transitions:
+   - [*] -> Clause (1*)
+   - Clause -> Clause (1*)
+   - Clause -> [*]
+
+FLOW VALIDATION
+---------------
+- Phrasal Noun: Must terminate with Noun
+- Phrasal Prep: Must have Preposition -> Phrasal Noun sequence
+- Clause: Must have Phrasal Noun -> Verb sequence
+- Sentence: Must have at least one complete Clause
+
+TRANSITION RULES
+---------------
+- Conjunction always in second position (!1)
+- Article optional before Phrasal Noun (01)
+- Adverb optional before Verb (01)
+- Phrasal Prep optional after Verb (0*)
+- Multiple Clauses connected by Conjunctions (1*)

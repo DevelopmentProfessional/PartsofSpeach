@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parts of Speech Sequence Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .text-area {
+            flex: 1;
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+            background-color: white;
+            resize: none;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .text-area:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            background-color: white;
+            border-top: 1px solid #ddd;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1976D2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-warning {
+            background-color: #FF9800;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #F57C00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-danger {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-info {
+            background-color: #9C27B0;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #7B1FA2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-success {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container"> 
+        <p class="subtitle">Generate grammatically correct clauses via CSV data</p>
+        
+        <textarea 
+            id="outputArea" 
+            class="text-area" 
+            placeholder="Generated sequences will appear here..."
+            readonly
+        ></textarea>
+    </div>
+
+    <div class="button-container">
+        <button class="btn btn-primary" onclick="generateRandomSequence()">Generate Clauses</button>
+        <button class="btn btn-danger" onclick="clearOutput()">Clear</button>
+    </div>
+
+    <script>
+        // Parts of Speech Sequence Generator
+        class SequenceGenerator {
+            constructor(jsonData) {
+                this.partsOfSpeech = jsonData;
+                this.verbContexts = this.initializeVerbContexts();
+                this.adverbVerbAgreement = this.initializeAdverbVerbAgreement();
+            }
+
+
+            // Define verb contexts and their requirements
+            initializeVerbContexts() {
+                return {
+                    'transitive': {
+                        requiresObject: true,
+                        objectTypes: ['Noun', 'Pronoun'],
+                        description: 'requires a direct object'
+                    },
+                    'linking': {
+                        requiresObject: false,
+                        requiresComplement: true,
+                        complementTypes: ['Adjective', 'Noun'],
+                        description: 'requires a subject complement'
+                    },
+                    'intransitive': {
+                        requiresObject: false,
+                        description: 'does not require an object'
+                    }
+                };
+            }
+
+            // Define adverb-verb agreement rules
+            initializeAdverbVerbAgreement() {
+                return {
+                    'manner': {
+                        compatibleVerbs: ['run', 'walk', 'write', 'speak', 'think', 'work', 'play', 'study', 'read', 'dance', 'sing', 'jump', 'move', 'travel', 'drive', 'fly', 'swim', 'cook', 'clean', 'build', 'create', 'paint', 'draw', 'teach', 'learn', 'help', 'listen', 'watch', 'look', 'see', 'hear', 'feel', 'touch', 'smell', 'taste'],
+                        description: 'describes how an action is performed'
+                    },
+                    'time': {
+                        compatibleVerbs: ['arrive', 'leave', 'start', 'finish', 'begin', 'end', 'come', 'go', 'return', 'depart', 'wake', 'sleep', 'rest', 'relax', 'work', 'play', 'study', 'read', 'write', 'speak', 'listen', 'watch', 'look', 'see', 'hear', 'feel', 'think', 'dream', 'remember', 'forget'],
+                        description: 'describes when an action occurs'
+                    },
+                    'frequency': {
+                        compatibleVerbs: ['run', 'walk', 'work', 'play', 'study', 'read', 'write', 'speak', 'listen', 'watch', 'look', 'see', 'hear', 'feel', 'think', 'dream', 'remember', 'forget', 'visit', 'call', 'meet', 'eat', 'drink', 'sleep', 'wake', 'exercise', 'practice', 'repeat', 'continue', 'stop', 'start', 'finish'],
+                        description: 'describes how often an action occurs'
+                    },
+                    'degree': {
+                        compatibleVerbs: ['like', 'love', 'hate', 'prefer', 'enjoy', 'appreciate', 'understand', 'know', 'believe', 'trust', 'doubt', 'fear', 'worry', 'care', 'mind', 'matter', 'count', 'matter', 'help', 'hurt', 'benefit', 'harm', 'improve', 'worsen', 'increase', 'decrease', 'grow', 'shrink', 'expand', 'contract'],
+                        description: 'describes the intensity or degree of an action'
+                    }
+                };
+            }
+
+
+            shouldGenerate(condition) {
+                if (condition === '0*') {
+                    return Math.random() * 100 > 50;
+                }
+                return true;
+            }
+
+            getRandomExample(partOfSpeech, segment) {
+                if (!this.partsOfSpeech[partOfSpeech] || !this.partsOfSpeech[partOfSpeech][segment]) {
+                    return null;
+                }
+                
+                const options = this.partsOfSpeech[partOfSpeech][segment];
+                const randomOption = options[Math.floor(Math.random() * options.length)];
+                const randomExample = randomOption.examples[Math.floor(Math.random() * randomOption.examples.length)];
+                
+                return randomExample;
+            }
+
+            // Determine if a verb is transitive, linking, or intransitive based on JSON data
+            getVerbType(verb) {
+                // Check if verb exists in Transitive category
+                if (this.partsOfSpeech.Verb && this.partsOfSpeech.Verb.Transitive) {
+                    for (const entry of this.partsOfSpeech.Verb.Transitive) {
+                        if (entry.examples.includes(verb.toLowerCase())) {
+                            return 'transitive';
+                        }
+                    }
+                }
+                
+                // Check if verb exists in Linking category
+                if (this.partsOfSpeech.Verb && this.partsOfSpeech.Verb.Linking) {
+                    for (const entry of this.partsOfSpeech.Verb.Linking) {
+                        if (entry.examples.includes(verb.toLowerCase())) {
+                            return 'linking';
+                        }
+                    }
+                }
+                
+                // Check if verb exists in Intransitive category
+                if (this.partsOfSpeech.Verb && this.partsOfSpeech.Verb.Intransitive) {
+                    for (const entry of this.partsOfSpeech.Verb.Intransitive) {
+                        if (entry.examples.includes(verb.toLowerCase())) {
+                            return 'intransitive';
+                        }
+                    }
+                }
+                
+                // Default to intransitive if not found
+                return 'intransitive';
+            }
+
+            // Generate appropriate object or complement based on verb type
+            generateVerbComplement(verb) {
+                const verbType = this.getVerbType(verb);
+                const context = this.verbContexts[verbType];
+                
+                if (context.requiresObject) {
+                    // Generate direct object (noun or pronoun)
+                    if (Math.random() > 0.5) {
+                        // Use pronoun
+                        const pronounTypes = ['Personal (Object)', 'Demonstrative Pronoun'];
+                        const randomPronounType = pronounTypes[Math.floor(Math.random() * pronounTypes.length)];
+                        return this.getRandomExample('Pronoun', randomPronounType);
+                    } else {
+                        // Use noun phrase
+                        return this.generatePhrasalNoun();
+                    }
+                } else if (context.requiresComplement) {
+                    // Generate subject complement (adjective or noun)
+                    if (Math.random() > 0.5) {
+                        // Use adjective
+                        const adjectiveTypes = ['Descriptive', 'Quantitative', 'Demonstrative', 'Possessive', 'Interrogative', 'Distributive', 'Proper', 'Compound', 'Comparative/Superlative'];
+                        const randomAdjType = adjectiveTypes[Math.floor(Math.random() * adjectiveTypes.length)];
+                        return this.getRandomExample('Adjective', randomAdjType);
+                    } else {
+                        // Use noun phrase
+                        return this.generatePhrasalNoun();
+                    }
+                }
+                
+                return null; // No complement needed
+            }
+
+            // Check if adverb is compatible with verb
+            isAdverbVerbCompatible(adverb, verb) {
+                for (const [adverbType, rules] of Object.entries(this.adverbVerbAgreement)) {
+                    if (rules.compatibleVerbs.includes(verb.toLowerCase())) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            // Generate compatible adverb for verb
+            generateCompatibleAdverb(verb) {
+                const compatibleAdverbTypes = [];
+                
+                for (const [adverbType, rules] of Object.entries(this.adverbVerbAgreement)) {
+                    if (rules.compatibleVerbs.includes(verb.toLowerCase())) {
+                        compatibleAdverbTypes.push(adverbType);
+                    }
+                }
+                
+                if (compatibleAdverbTypes.length === 0) {
+                    return null; // No compatible adverbs
+                }
+                
+                const randomAdverbType = compatibleAdverbTypes[Math.floor(Math.random() * compatibleAdverbTypes.length)];
+                return this.getRandomExample('Adverb', randomAdverbType);
+            }
+
+            // Enhanced verb generation with context awareness
+            generateContextualVerb() {
+                const verbTypes = ['Action', 'Linking', 'Transitive', 'Intransitive', 'Regular', 'Irregular', 'Phrasal'];
+                const randomVerbType = verbTypes[Math.floor(Math.random() * verbTypes.length)];
+                const verb = this.getRandomExample('Verb', randomVerbType);
+                
+                if (!verb) return null;
+                
+                const verbType = this.getVerbType(verb);
+                const complement = this.generateVerbComplement(verb);
+                
+                return {
+                    verb: verb,
+                    type: verbType,
+                    complement: complement,
+                    context: this.verbContexts[verbType]
+                };
+            }
+
+            generatePhrasalNoun() {
+                let result = [];
+                
+                if (this.shouldGenerate('0*')) {
+                    const adjectiveTypes = ['Descriptive', 'Quantitative', 'Demonstrative', 'Possessive', 'Interrogative', 'Distributive', 'Proper', 'Compound', 'Comparative/Superlative'];
+                    const randomType = adjectiveTypes[Math.floor(Math.random() * adjectiveTypes.length)];
+                    const adjective = this.getRandomExample('Adjective', randomType);
+                    if (adjective) result.push(adjective);
+                }
+                
+                const nounTypes = ['Common', 'Proper', 'Concrete', 'Abstract', 'Countable', 'Uncountable', 'Collective', 'Compound'];
+                const randomNounType = nounTypes[Math.floor(Math.random() * nounTypes.length)];
+                const noun = this.getRandomExample('Noun', randomNounType);
+                if (noun) result.push(noun);
+                
+                return result.join(' ');
+            }
+
+            generatePhrasalPreposition() {
+                const prepTypes = ['Time', 'Place', 'Direction', 'Agent', 'Simple', 'Compound', 'Phrasal', 'Positional'];
+                const randomPrepType = prepTypes[Math.floor(Math.random() * prepTypes.length)];
+                const preposition = this.getRandomExample('Preposition', randomPrepType);
+                
+                if (!preposition) return '';
+                
+                const phrasalNoun = this.generatePhrasalNoun();
+                return `${preposition} ${phrasalNoun}`;
+            }
+
+            generateClause() {
+                let result = [];
+                
+                if (this.shouldGenerate('01')) {
+                    const conjTypes = ['Coordinating', 'Subordinating', 'Correlative', 'Transitional'];
+                    const randomConjType = conjTypes[Math.floor(Math.random() * conjTypes.length)];
+                    const conjunction = this.getRandomExample('Conjunction', randomConjType);
+                    if (conjunction) result.push(conjunction);
+                }
+                
+                if (this.shouldGenerate('01')) {
+                    const article = this.getRandomExample('Article', 'Articles');
+                    if (article) result.push(article);
+                }
+                
+                const phrasalNoun = this.generatePhrasalNoun();
+                result.push(phrasalNoun);
+                
+                // Contextual Verb (1) - exactly one with appropriate complement
+                const contextualVerb = this.generateContextualVerb();
+                if (contextualVerb) {
+                    // Generate compatible adverb before verb (01)
+                    if (this.shouldGenerate('01')) {
+                        const compatibleAdverb = this.generateCompatibleAdverb(contextualVerb.verb);
+                        if (compatibleAdverb) {
+                            result.push(compatibleAdverb);
+                        }
+                    }
+                    
+                    result.push(contextualVerb.verb);
+                    
+                    // Add complement if required by verb type
+                    if (contextualVerb.complement) {
+                        result.push(contextualVerb.complement);
+                    }
+                }
+                
+                if (this.shouldGenerate('0*')) {
+                    const phrasalPrep = this.generatePhrasalPreposition();
+                    if (phrasalPrep) result.push(phrasalPrep);
+                }
+                
+                return result.join(' ');
+            }
+
+            generateSentence() {
+                let result = [];
+                
+                // Always generate at least one clause
+                result.push(this.generateClause());
+                
+                // Coin flip logic for additional clauses (1*)
+                while (Math.random() > 0.5) {
+                    result.push(this.generateClause());
+                }
+                
+                return result.join(', ');
+            }
+
+            // Generate contextual verb phrase with complement
+            generateVerbPhrase() {
+                const contextualVerb = this.generateContextualVerb();
+                if (!contextualVerb) return '';
+                
+                let result = contextualVerb.verb;
+                
+                if (contextualVerb.complement) {
+                    result += ` ${contextualVerb.complement}`;
+                }
+                
+                return result;
+            }
+
+            generate(type = 'sentence') {
+                switch (type) {
+                    case 'phrasalNoun':
+                        return this.generatePhrasalNoun();
+                    case 'phrasalPreposition':
+                        return this.generatePhrasalPreposition();
+                    case 'verbPhrase':
+                        return this.generateVerbPhrase();
+                    case 'clause':
+                        return this.generateClause();
+                    case 'sentence':
+                        return this.generateSentence();
+                    default:
+                        return this.generateSentence();
+                }
+            }
+        }
+
+        // Function to load JSON data dynamically
+        async function loadJSONData() {
+            try {
+                const response = await fetch('parts_of_speech.json');
+                const jsonData = await response.json();
+                return jsonData;
+            } catch (error) {
+                console.error('Error loading JSON:', error);
+                // Fallback to minimal data if JSON can't be loaded
+                return {
+                    "Article": {"Articles": [{"syllable": 1, "examples": ["a", "an", "the"]}]},
+                    "Noun": {"Common": [{"syllable": 1, "examples": ["dog", "book"]}]},
+                    "Verb": {"Action": [{"syllable": 1, "examples": ["run", "write", "think", "jump"]}]}
+                };
+            }
+        }
+
+        // Global generator instance (will be initialized after CSV loads)
+        let generator = null;
+
+        // Function to generate random sequences
+        async function generateRandomSequence() {
+            if (!generator) {
+                // Initialize generator if not already done
+                const jsonData = await loadJSONData();
+                generator = new SequenceGenerator(jsonData);
+            }
+            
+            const outputArea = document.getElementById('outputArea');
+            
+            // Generate multiple clauses per click (50% probability for each additional clause)
+            let allResults = [];
+            let currentResult = generator.generate('clause');
+            allResults.push(currentResult);
+            
+            // Keep generating additional clauses with 50% probability
+            while (Math.random() > 0.5) {
+                currentResult = generator.generate('clause');
+                allResults.push(currentResult);
+            }
+            
+            // Join all clauses with commas
+            const finalResult = allResults.join(', ');
+            
+            // Append to output without timestamps
+            const newContent = `${finalResult}\n\n`;
+            outputArea.value = newContent + outputArea.value;
+        }
+
+        // Function to generate specific sequence type (kept for compatibility)
+        function generateSequence(type) {
+            const outputArea = document.getElementById('outputArea');
+            const timestamp = new Date().toLocaleTimeString();
+            const result = generator.generate(type);
+            
+            const newContent = `[${timestamp}] ${type.toUpperCase()}: ${result}\n\n`;
+            outputArea.value = newContent + outputArea.value;
+        }
+
+        // Function to clear output
+        function clearOutput() {
+            document.getElementById('outputArea').value = '';
+        }
+
+        // Initialize generator and generate initial example
+        window.onload = async function() {
+            try {
+                const jsonData = await loadJSONData();
+                generator = new SequenceGenerator(jsonData);
+                generateRandomSequence();
+            } catch (error) {
+                console.error('Failed to initialize generator:', error);
+                document.getElementById('outputArea').value = 'Error loading JSON data. Please ensure "parts_of_speech.json" is in the same directory.';
+            }
+        };
+    </script>
+</body>
+</html>

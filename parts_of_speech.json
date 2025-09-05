@@ -1,0 +1,220 @@
+{
+  "Article": {
+    "Articles": [
+      {"syllable": 1, "examples": ["a", "an", "the"]}
+    ]
+  },
+  "Adjective": {
+    "Descriptive": [
+      {"syllable": 1, "examples": ["tall", "red"]},
+      {"syllable": 2, "examples": ["happy", "wooden"]}
+    ],
+    "Quantitative": [
+      {"syllable": 1, "examples": ["few", "five"]},
+      {"syllable": 2, "examples": ["many"]},
+      {"syllable": 3, "examples": ["several", "multiple"]}
+    ],
+    "Demonstrative": [
+      {"syllable": 1, "examples": ["this", "those"]}
+    ],
+    "Possessive": [
+      {"syllable": 1, "examples": ["my", "your", "his", "her", "our", "their"]}
+    ],
+    "Interrogative": [
+      {"syllable": 1, "examples": ["which", "what"]}
+    ],
+    "Distributive": [
+      {"syllable": 1, "examples": ["each"]},
+      {"syllable": 2, "examples": ["every", "either", "neither"]}
+    ],
+    "Proper": [
+      {"syllable": 1, "examples": ["French"]},
+      {"syllable": 3, "examples": ["American", "Victorian"]}
+    ],
+    "Compound": [
+      {"syllable": 2, "examples": ["well-known", "full-time"]}
+    ],
+    "Comparative/Superlative": [
+      {"syllable": 2, "examples": ["bigger", "biggest"]}
+    ]
+  },
+  "Noun": {
+    "Common": [
+      {"syllable": 1, "examples": ["dog", "book"]},
+      {"syllable": 2, "examples": ["city", "teacher"]}
+    ],
+    "Proper": [
+      {"syllable": 2, "examples": ["Alice", "Monday"]},
+      {"syllable": 3, "examples": ["New York", "Amazon"]}
+    ],
+    "Concrete": [
+      {"syllable": 1, "examples": ["chair", "rain"]},
+      {"syllable": 2, "examples": ["music", "coffee"]}
+    ],
+    "Abstract": [
+      {"syllable": 1, "examples": ["love"]},
+      {"syllable": 2, "examples": ["freedom", "justice"]},
+      {"syllable": 3, "examples": ["happiness"]}
+    ],
+    "Countable": [
+      {"syllable": 1, "examples": ["cat", "cats"]},
+      {"syllable": 3, "examples": ["idea", "ideas"]}
+    ],
+    "Uncountable": [
+      {"syllable": 1, "examples": ["rice"]},
+      {"syllable": 2, "examples": ["water"]},
+      {"syllable": 3, "examples": ["furniture"]}
+    ],
+    "Collective": [
+      {"syllable": 1, "examples": ["team", "flock"]},
+      {"syllable": 2, "examples": ["family"]},
+      {"syllable": 3, "examples": ["committee"]}
+    ],
+    "Compound": [
+      {"syllable": 2, "examples": ["toothpaste"]},
+      {"syllable": 3, "examples": ["swimming pool"]}
+    ]
+  },
+  "Pronoun": {
+    "Personal (Subject)": [
+      {"syllable": 1, "examples": ["I", "you", "he", "she", "it", "we", "they"]}
+    ],
+    "Personal (Object)": [
+      {"syllable": 1, "examples": ["me", "you", "him", "her", "it", "us", "them"]}
+    ],
+    "Possessive Pronoun (subject)": [
+      {"syllable": 1, "examples": ["his", "hers", "ours"]}
+    ],
+    "Possessive Pronoun (object)": [
+      {"syllable": 2, "examples": ["mine", "yours", "theirs"]}
+    ],
+    "Possessive Determiner": [
+      {"syllable": 1, "examples": ["my", "your", "his", "her", "its", "our", "their"]}
+    ],
+    "Reflexive/Intensive": [
+      {"syllable": 2, "examples": ["myself", "yourself", "himself", "herself", "itself"]},
+      {"syllable": 3, "examples": ["ourselves", "yourselves", "themselves"]}
+    ],
+    "Demonstrative Pronoun": [
+      {"syllable": 1, "examples": ["this", "that", "these", "those"]}
+    ],
+    "Relative": [
+      {"syllable": 1, "examples": ["who", "whom", "whose", "which", "that"]},
+      {"syllable": 3, "examples": ["whoever", "whomever", "whichever", "whatever"]}
+    ],
+    "Interrogative": [
+      {"syllable": 1, "examples": ["who", "whom", "whose", "which", "what"]}
+    ]
+  },
+  "Adverb": {
+    "Manner": [
+      {"syllable": 1, "examples": ["well", "fast", "hard", "late", "right", "wrong", "tight", "loose", "high", "low", "near", "far", "wide", "deep", "thick", "thin", "sharp", "dull", "smooth", "rough", "soft", "loud", "quiet", "bright", "dark", "warm", "cool", "hot", "cold", "dry", "wet", "fresh", "stale", "clean", "dirty", "new", "old", "young", "big", "small", "long", "short", "tall", "short", "heavy", "light", "strong", "weak", "rich", "poor", "full", "empty", "open", "closed", "safe", "dangerous", "easy", "difficult", "simple", "complex", "clear", "unclear", "true", "false", "real", "fake", "natural", "artificial", "normal", "strange", "common", "rare", "public", "private", "free", "expensive", "cheap", "valuable", "worthless", "useful", "useless", "helpful", "harmful", "good", "bad", "better", "worse", "best", "worst"]},
+      {"syllable": 2, "examples": ["quickly", "slowly", "easily", "badly", "nicely", "clearly", "loudly", "quietly", "softly", "roughly", "smoothly", "tightly", "loosely", "widely", "deeply", "sharply", "brightly", "warmly", "coolly", "freshly", "cleanly", "newly", "strongly", "weakly", "richly", "fully", "safely", "simply", "clearly", "truly", "naturally", "normally", "commonly", "publicly", "freely", "usefully", "helpfully", "harmfully", "better", "worse"]},
+      {"syllable": 3, "examples": ["carefully", "beautifully", "wonderfully", "perfectly", "completely", "absolutely", "definitely", "certainly", "probably", "possibly", "usually", "normally", "typically", "generally", "usually", "commonly", "frequently", "regularly", "constantly", "continuously", "immediately", "instantly", "suddenly", "gradually", "slowly", "quickly", "rapidly", "smoothly", "roughly", "tightly", "loosely", "widely", "deeply", "sharply", "brightly", "warmly", "coolly", "freshly", "cleanly", "newly", "strongly", "weakly", "richly", "fully", "safely", "simply", "clearly", "truly", "naturally", "normally", "commonly", "publicly", "freely", "usefully", "helpfully", "harmfully"]}
+    ],
+    "Time": [
+      {"syllable": 1, "examples": ["now", "soon", "then", "late", "first", "last", "next", "still", "yet", "again", "once", "twice", "always", "never", "ever", "daily", "weekly", "monthly", "yearly", "hourly", "nightly", "soon", "later", "earlier", "recently", "lately", "presently", "currently", "immediately", "instantly", "suddenly", "gradually", "slowly", "quickly", "rapidly", "fast", "slow", "early", "late", "on time", "in time", "out of time", "ahead of time", "behind time", "just in time", "right on time", "exactly on time", "precisely on time", "almost on time", "nearly on time", "barely on time", "just barely on time", "just in the nick of time", "at the last minute", "at the eleventh hour"]},
+      {"syllable": 2, "examples": ["already", "again", "always", "never", "ever", "daily", "weekly", "monthly", "yearly", "hourly", "nightly", "early", "late", "soon", "later", "earlier", "recently", "lately", "presently", "currently", "immediately", "instantly", "suddenly", "gradually", "slowly", "quickly", "rapidly", "fast", "slow", "early", "late", "on time", "in time", "out of time", "ahead of time", "behind time", "just in time", "right on time", "exactly on time", "precisely on time", "almost on time", "nearly on time", "barely on time", "just barely on time", "just in the nick of time", "at the last minute", "at the eleventh hour"]},
+      {"syllable": 3, "examples": ["yesterday", "tomorrow"]}
+    ],
+    "Frequency": [
+      {"syllable": 2, "examples": ["always", "never", "often"]},
+      {"syllable": 3, "examples": ["sometimes"]}
+    ],
+    "Degree": [
+      {"syllable": 1, "examples": ["very", "too"]},
+      {"syllable": 2, "examples": ["quite", "almost", "enough"]}
+    ],
+    "Interrogative": [
+      {"syllable": 1, "examples": ["when", "where", "why", "how"]}
+    ],
+    "Relative": [
+      {"syllable": 1, "examples": ["where", "when", "why"]}
+    ]
+  },
+  "Verb": {
+    "Action": [
+      {"syllable": 1, "examples": ["run", "write", "think", "jump"]},
+      {"syllable": 2, "examples": ["believe"]}
+    ],
+    "Linking": [
+      {"syllable": 1, "examples": ["be", "seem", "feel", "look"]},
+      {"syllable": 2, "examples": ["become", "appear"]}
+    ],
+    "Helping (Auxiliary)": [
+      {"syllable": 1, "examples": ["be", "have", "do", "can", "will", "must", "should"]}
+    ],
+    "Main": [
+      {"syllable": 2, "examples": ["running"]}
+    ],
+    "Transitive": [
+      {"syllable": 1, "examples": ["bought"]}
+    ],
+    "Intransitive": [
+      {"syllable": 1, "examples": ["slept"]}
+    ],
+    "Regular": [
+      {"syllable": 1, "examples": ["walk", "walked", "play", "played", "work", "worked", "help", "helped", "call", "called", "ask", "asked", "answer", "answered", "clean", "cleaned", "cook", "cooked", "dance", "danced", "jump", "jumped", "laugh", "laughed", "listen", "listened", "look", "looked", "move", "moved", "open", "opened", "close", "closed", "start", "started", "stop", "stopped", "turn", "turned", "use", "used", "visit", "visited", "wait", "waited", "want", "wanted", "watch", "watched", "wash", "washed", "water", "watered", "work", "worked", "worry", "worried", "yell", "yelled", "zip", "zipped"]}
+    ],
+    "Irregular": [
+      {"syllable": 1, "examples": ["go", "went", "see", "saw", "break", "broke", "come", "came", "do", "did", "get", "got", "give", "gave", "have", "had", "know", "knew", "make", "made", "say", "said", "take", "took", "tell", "told", "think", "thought", "find", "found", "bring", "brought", "buy", "bought", "catch", "caught", "choose", "chose", "cut", "cut", "eat", "ate", "fall", "fell", "feel", "felt", "fight", "fought", "fly", "flew", "forget", "forgot", "grow", "grew", "hear", "heard", "hide", "hid", "hold", "held", "keep", "kept", "leave", "left", "lose", "lost", "meet", "met", "pay", "paid", "put", "put", "read", "read", "ride", "rode", "ring", "rang", "run", "ran", "sell", "sold", "send", "sent", "sit", "sat", "sleep", "slept", "speak", "spoke", "spend", "spent", "stand", "stood", "swim", "swam", "teach", "taught", "throw", "threw", "understand", "understood", "wear", "wore", "win", "won", "write", "wrote"]}
+    ],
+    "Phrasal": [
+      {"syllable": 2, "examples": ["give up", "break down"]},
+      {"syllable": 3, "examples": ["look after"]}
+    ]
+  },
+  "Preposition": {
+    "Time": [
+      {"syllable": 1, "examples": ["at", "on", "in"]}
+    ],
+    "Place": [
+      {"syllable": 1, "examples": ["on", "at"]},
+      {"syllable": 2, "examples": ["between"]}
+    ],
+    "Direction": [
+      {"syllable": 1, "examples": ["to"]},
+      {"syllable": 2, "examples": ["toward", "into", "across", "through"]}
+    ],
+    "Agent": [
+      {"syllable": 1, "examples": ["by"]}
+    ],
+    "Simple": [
+      {"syllable": 1, "examples": ["for", "with"]},
+      {"syllable": 2, "examples": ["under"]}
+    ],
+    "Compound": [
+      {"syllable": 2, "examples": ["onto", "without"]},
+      {"syllable": 3, "examples": ["throughout"]}
+    ],
+    "Phrasal": [
+      {"syllable": 3, "examples": ["because of", "along with"]}
+    ],
+    "Positional": [
+      {"syllable": 1, "examples": ["here", "there"]},
+      {"syllable": 2, "examples": ["outside"]},
+      {"syllable": 3, "examples": ["everywhere"]}
+    ]
+  },
+  "Conjunction": {
+    "Coordinating": [
+      {"syllable": 1, "examples": ["and", "but", "or", "nor", "for", "so", "yet"]}
+    ],
+    "Subordinating": [
+      {"syllable": 1, "examples": ["if", "when", "as", "since", "though", "before", "after", "during", "while", "until"]},
+      {"syllable": 2, "examples": ["because", "although", "after", "before", "until", "unless", "whether", "whereas", "so that", "as if", "as though", "now that"]},
+      {"syllable": 3, "examples": ["even though", "every time", "any time", "in order that", "provided that", "assuming that", "given that", "whenever", "wherever"]}
+    ],
+    "Temporal": [
+      {"syllable": 1, "examples": ["today", "tonight", "yesterday", "tomorrow"]}
+    ],
+    "Correlative": [
+      {"syllable": 2, "examples": ["either...or", "neither...nor", "both...and", "whether...or", "such...as", "as...as", "rather...than", "even if"]},
+      {"syllable": 3, "examples": ["not only...but also", "no sooner...than", "hardly...when", "scarcely...when"]}
+    ],
+    "Transitional": [
+      {"syllable": 2, "examples": ["clearly"]},
+      {"syllable": 3, "examples": ["fortunately", "honestly"]}
+    ]
+  }
+}
